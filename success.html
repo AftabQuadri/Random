@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Login Success</title>
+</head>
+<body>
+
+    <h1>Login Success</h1>
+
+    <h3>User Info:</h3>
+    <pre id="data"></pre>   <!-- Display JSON nicely -->
+
+    <script>
+        const dataDiv = document.getElementById("data");
+
+        // Call backend to get OAuth user profile
+        fetch('http://localhost:8080/api/user/profile', {
+            credentials: 'include'
+        })
+        .then(response => response.json())
+        .then(user => {
+            console.log(user);
+
+            // Nicely show the JSON user details
+            dataDiv.textContent = JSON.stringify(user, null, 2);
+
+            // OPTIONAL: You can also show specific fields:
+            /*
+            document.body.innerHTML += `
+                <p>Name: ${user.name}</p>
+                <p>Email: ${user.email}</p>
+                <img src="${user.picture}" width="100"/>
+            `;
+            */
+        })
+        .catch(err => {
+            dataDiv.textContent = "Error fetching user info: " + err;
+        });
+    </script>
+
+</body>
+</html>
